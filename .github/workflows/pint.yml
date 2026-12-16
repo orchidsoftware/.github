@@ -1,0 +1,49 @@
+name: Pint
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        default: '8.3'
+      prettier:
+        type: boolean
+        default: false
+
+jobs:
+  pint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@v1
+        with:
+          php: ${{ inputs.php }}
+
+      - run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+
+      - name: Pint
+        run: vendor/bin/pint
+
+      - uses: actions/setup-node@v7
+        if: inputs.prettier
+        with:
+          node-version: 'lts/*'
+          package-manager-cache: false
+
+      - name: Prettier
+        if: inputs.prettier
+        run: |
+          npm install --no-package-lock
+          npx prettier . --write
+
+      - name: Check formatting
+        if: github.event_name != 'push' || github.ref_type != 'branch'
+        run: git diff --exit-code
+
+      - name: Commit formatting
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Fixed code style

@@ -1,0 +1,17 @@
+name: npm ci
+description: Set up Node.js and install dependencies from package-lock.json.
+inputs:
+  node:
+    description: Node.js version
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node }}
+        cache: npm
+
+    - run: npm ci
+      shell: bash

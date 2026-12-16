@@ -1,0 +1,28 @@
+name: PHPStan
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        default: '8.3'
+
+permissions:
+  contents: read
+
+jobs:
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@v1
+        with:
+          php: ${{ inputs.php }}
+
+      - run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --error-format=github --memory-limit=3G

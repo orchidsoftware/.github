@@ -1,0 +1,28 @@
+name: Semgrep
+
+on:
+  workflow_call:
+    inputs:
+      exclude-rule:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v7
+      - name: Semgrep
+        shell: bash
+        env:
+          EXCLUDE_RULE: ${{ inputs.exclude-rule }}
+        run: |
+          args=()
+          if [[ -n "$EXCLUDE_RULE" ]]; then
+            args+=("--exclude-rule=$EXCLUDE_RULE")
+          fi
+          semgrep scan --config auto --error "${args[@]}"

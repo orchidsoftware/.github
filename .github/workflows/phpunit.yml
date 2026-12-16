@@ -1,0 +1,52 @@
+name: PHPUnit
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        required: true
+      laravel:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    name: PHP ${{ inputs.php }} · Laravel ${{ inputs.laravel }} · ${{ matrix.os }} · ${{ matrix.dependencies }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        dependencies: [prefer-lowest, prefer-stable]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@v1
+        with:
+          php: ${{ inputs.php }}
+
+      - name: Locate Composer cache
+        id: composer
+        shell: bash
+        run: echo "path=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer.outputs.path }}
+          key: composer-${{ runner.os }}-${{ inputs.php }}-${{ inputs.laravel }}-${{ matrix.dependencies }}-${{ hashFiles('composer.json') }}
+
+      - name: Install Laravel dependencies
+        shell: bash
+        env:
+          LARAVEL: ${{ inputs.laravel }}
+        run: >-
+          composer update --with "laravel/framework:$LARAVEL"
+          --${{ matrix.dependencies }} --prefer-dist --no-interaction
+
+      - name: PHPUnit
+        run: vendor/bin/phpunit --no-coverage --disable-coverage-ignore --order-by=random

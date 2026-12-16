@@ -1,0 +1,29 @@
+name: Rector
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        default: '8.4'
+
+permissions:
+  contents: read
+
+jobs:
+  rector:
+    name: Rector
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@v1
+        with:
+          php: ${{ inputs.php }}
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Check Rector
+        run: vendor/bin/rector process --dry-run --no-progress-bar
