@@ -27,7 +27,9 @@ jobs:
           php: ${{ inputs.php }}
 
       - name: Validate Composer metadata
-        run: composer validate ${{ inputs.strict && '--strict' || '' }}
+        env:
+          STRICT: ${{ inputs.strict && '1' || '' }}
+        run: composer validate ${STRICT:+--strict}
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
