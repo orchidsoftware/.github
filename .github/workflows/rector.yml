@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/setup-php@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
+      - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
         with:
           php: ${{ inputs.php }}
 
