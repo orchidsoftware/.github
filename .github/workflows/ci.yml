@@ -21,6 +21,16 @@ jobs:
         with:
           php: '8.3'
       - run: composer --version
+      - name: Create a Clover fixture
+        run: echo '<coverage><project><metrics statements="10" coveredstatements="8"/></project></coverage>' > coverage.xml
+      - uses: ./actions/coverage-report
+        with:
+          minimum: '80'
+          badge: 'true'
+      - name: Verify the summary and badge
+        run: |
+          jq -e '.coverage == 80 and .covered == 8 and .statements == 10' coverage-summary.json
+          grep -q 'aria-label="coverage: 80%"' .github/badges/coverage.svg
 
   semgrep:
     uses: ./.github/workflows/semgrep.yml
