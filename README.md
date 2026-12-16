@@ -41,9 +41,10 @@ package constraints. Exclude unsupported pairs in the caller.
 | [Dusk](.github/workflows/dusk.yml) | Run the Browser suite using Testbench Dusk and dusk-updater. Upload screenshots and console logs on failure. |
 | [Coverage](.github/workflows/coverage.yml) | Set an integer `minimum` from 0 to 100. Publish Clover, HTML and JSON even when coverage falls below the threshold. |
 | [PHPStan](.github/workflows/phpstan.yml), [Rector](.github/workflows/rector.yml), [Soda](.github/workflows/soda.yml) | Install the selected tool in `require-dev`. Override `php` when needed. |
-| [Composer](.github/workflows/composer-validate.yml) | Validate metadata and check for outdated direct production dependencies. |
+| [Composer](.github/workflows/composer-validate.yml) | Validate metadata (optionally with `strict: true`) and check for outdated direct production dependencies. |
+| [Infection](.github/workflows/infection.yml) | Run the package’s `composer infection` script with PCOV. Keep mutation thresholds in the package. |
 | [PHPLOC](.github/workflows/phploc.yml) | Measure the package's `src/` directory. |
-| [Pint](.github/workflows/pint.yml) | Install Pint in the package. Set `prettier: true` to format frontend files in the same commit. |
+| [Pint](.github/workflows/pint.yml) | Install Pint in the package. Set `commit: false` for read-only checks on pushes. Set `prettier: true` to format frontend files in the same commit. |
 | [PHP CS Fixer](.github/workflows/php-cs-fixer.yml) | Use the package's `.php_cs.dist.php` rules. |
 | [Semgrep](.github/workflows/semgrep.yml) | Optional `exclude-rule` applies only to the caller. |
 | [Typos](.github/workflows/typos.yml) | Check spelling using the repository configuration. |

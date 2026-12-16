@@ -6,6 +6,9 @@ on:
       php:
         type: string
         default: '8.3'
+      commit:
+        type: boolean
+        default: true
       prettier:
         type: boolean
         default: false
@@ -14,8 +17,12 @@ jobs:
   pint:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      AUTO_COMMIT: ${{ inputs.commit && github.event_name == 'push' && github.ref_type == 'branch' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: ${{ env.AUTO_COMMIT }}
 
       - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
         with:
@@ -24,7 +31,7 @@ jobs:
       - run: composer install --prefer-dist --no-interaction --no-progress --no-scripts
 
       - name: Pint
-        run: vendor/bin/pint
+        run: vendor/bin/pint ${{ env.AUTO_COMMIT != 'true' && '--test' || '' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: inputs.prettier
@@ -36,14 +43,10 @@ jobs:
         if: inputs.prettier
         run: |
           npm install --no-package-lock
-          npx prettier . --write
-
-      - name: Check formatting
-        if: github.event_name != 'push' || github.ref_type != 'branch'
-        run: git diff --exit-code
+          npx prettier . ${{ env.AUTO_COMMIT == 'true' && '--write' || '--check' }}
 
       - name: Commit formatting
-        if: github.event_name == 'push' && github.ref_type == 'branch'
+        if: env.AUTO_COMMIT == 'true'
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
         with:
           commit_message: Fixed code style

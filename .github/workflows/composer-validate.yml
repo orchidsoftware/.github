@@ -6,6 +6,9 @@ on:
       php:
         type: string
         default: '8.3'
+      strict:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,13 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
         with:
           php: ${{ inputs.php }}
 
       - name: Validate Composer metadata
-        run: composer validate
+        env:
+          STRICT: ${{ inputs.strict && '1' || '' }}
+        run: composer validate ${STRICT:+--strict}
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
