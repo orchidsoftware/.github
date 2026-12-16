@@ -15,9 +15,9 @@ jobs:
     name: Composer validation and outdated dependencies
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/setup-php@v1
+      - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
         with:
           php: ${{ inputs.php }}
 

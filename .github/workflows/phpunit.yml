@@ -24,9 +24,9 @@ jobs:
         dependencies: [prefer-lowest, prefer-stable]
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/setup-php@v1
+      - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
         with:
           php: ${{ inputs.php }}
 
@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: echo "path=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ steps.composer.outputs.path }}
           key: composer-${{ runner.os }}-${{ inputs.php }}-${{ inputs.laravel }}-${{ matrix.dependencies }}-${{ hashFiles('composer.json') }}
