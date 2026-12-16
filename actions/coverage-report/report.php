@@ -19,12 +19,16 @@ if ($statements === 0 || !isset($metrics['coveredstatements'])) {
 $coverage = intdiv($covered * 100, $statements);
 $status = $coverage >= $minimum ? 'Pass' : 'Fail';
 
-file_put_contents('coverage-summary.json', json_encode([
+$summary = json_encode([
     'coverage' => $coverage,
     'statements' => $statements,
     'covered' => $covered,
     'timestamp' => time(),
-], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+
+if (file_put_contents('coverage-summary.json', $summary) === false) {
+    throw new RuntimeException('Unable to write the coverage summary.');
+}
 
 echo "## Code Coverage\n\n**$coverage%** · Minimum $minimum% · $status\n";
 
