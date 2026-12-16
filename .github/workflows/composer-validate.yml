@@ -6,6 +6,9 @@ on:
       php:
         type: string
         default: '8.3'
+      strict:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,7 +25,7 @@ jobs:
           php: ${{ inputs.php }}
 
       - name: Validate Composer metadata
-        run: composer validate
+        run: composer validate ${{ inputs.strict && '--strict' || '' }}
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction

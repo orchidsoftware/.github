@@ -1,0 +1,29 @@
+name: Infection
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        default: '8.5'
+
+permissions:
+  contents: read
+
+jobs:
+  infection:
+    name: Infection
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@553debaea5207397b9433d93c098482eef51094b
+        with:
+          php: ${{ inputs.php }}
+          coverage: pcov
+
+      - run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run Infection
+        run: composer infection
