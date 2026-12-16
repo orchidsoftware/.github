@@ -1,0 +1,19 @@
+name: PHPUnit coverage report
+description: Summarize Clover coverage and enforce the minimum percentage.
+
+inputs:
+  minimum:
+    description: Minimum percentage of statements covered
+    required: true
+  badge:
+    description: Generate the coverage badge on success
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MINIMUM: ${{ inputs.minimum }}
+        BADGE: ${{ inputs.badge }}
+      run: php "$GITHUB_ACTION_PATH/report.php" "$MINIMUM" "$BADGE" | tee -a "$GITHUB_STEP_SUMMARY"
