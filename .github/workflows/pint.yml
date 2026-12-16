@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/setup-php@v1
+      - uses: orchidsoftware/.github/actions/setup-php@a23a6f0f3134eeca0744c9c383aaea1cb7686c69 # v1
         with:
           php: ${{ inputs.php }}
 
@@ -26,7 +26,7 @@ jobs:
       - name: Pint
         run: vendor/bin/pint
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: inputs.prettier
         with:
           node-version: 'lts/*'
@@ -44,6 +44,6 @@ jobs:
 
       - name: Commit formatting
         if: github.event_name == 'push' && github.ref_type == 'branch'
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
         with:
           commit_message: Fixed code style

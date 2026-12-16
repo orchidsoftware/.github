@@ -13,9 +13,12 @@ permissions:
 jobs:
   semgrep:
     runs-on: ubuntu-latest
-    container: semgrep/semgrep
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Semgrep
+        run: pipx install semgrep==1.189.0
+
       - name: Semgrep
         shell: bash
         env:
