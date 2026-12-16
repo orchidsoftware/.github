@@ -37,7 +37,7 @@ jobs:
 
       - name: Check coverage
         id: report
-        uses: orchidsoftware/.github/actions/coverage-report@7e0c104d876535cfa8cfaf6a720c49cc6044194c
+        uses: orchidsoftware/.github/actions/coverage-report@db45fa5853e2ad13ab281e0e9d5c41949f92a2d3
         with:
           minimum: ${{ inputs.minimum }}
           badge: ${{ env.UPDATE_BADGE }}
