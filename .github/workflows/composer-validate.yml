@@ -1,0 +1,31 @@
+name: Composer
+
+on:
+  workflow_call:
+    inputs:
+      php:
+        type: string
+        default: '8.3'
+
+permissions:
+  contents: read
+
+jobs:
+  composer:
+    name: Composer validation and outdated dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: orchidsoftware/.github/actions/setup-php@v1
+        with:
+          php: ${{ inputs.php }}
+
+      - name: Validate Composer metadata
+        run: composer validate
+
+      - name: Install dependencies
+        run: composer install --no-progress --no-interaction
+
+      - name: Check for outdated dependencies
+        run: composer outdated --direct --no-dev --strict

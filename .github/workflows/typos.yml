@@ -1,0 +1,17 @@
+name: Spelling
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  spelling:
+    name: Typos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crate-ci/typos@v1.50.3
+        env:
+          CLICOLOR: 1

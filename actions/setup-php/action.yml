@@ -1,0 +1,19 @@
+name: Setup PHP
+description: Configure PHP and Composer for Orchid packages.
+inputs:
+  php:
+    description: PHP version
+    required: true
+  coverage:
+    description: Coverage driver
+    default: none
+
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php }}
+        extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+        coverage: ${{ inputs.coverage }}
+        tools: composer:v2

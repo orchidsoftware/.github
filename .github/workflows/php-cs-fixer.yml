@@ -1,0 +1,30 @@
+name: PHP CS Fixer
+
+on:
+  workflow_call:
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: php-cs-fixer:3
+
+      - name: PHP CS Fixer
+        run: php-cs-fixer fix --config=.php_cs.dist.php --allow-risky=yes --using-cache=no
+
+      - name: Check formatting
+        if: github.event_name != 'push' || github.ref_type != 'branch'
+        run: git diff --exit-code
+
+      - name: Commit formatting
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Fix styling
