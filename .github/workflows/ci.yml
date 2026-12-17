@@ -34,3 +34,10 @@ jobs:
 
   semgrep:
     uses: ./.github/workflows/semgrep.yml
+
+  typos:
+    uses: ./.github/workflows/typos.yml
+
+  dependencies:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/dependency-review.yml

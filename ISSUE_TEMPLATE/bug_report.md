@@ -35,7 +35,7 @@ If applicable, add screenshots to help explain your problem.
  - Version [e.g. 22]
 
 **Server (please complete the following information):**
-  - Platfrom Version: [e.g. 5.6.3]
+  - Platform Version: [e.g. 5.6.3]
   - Laravel Version: [e.g. 6.0]
   - PHP Version:  [e.g. 7.4]
   - Database:  [e.g. MySql]
